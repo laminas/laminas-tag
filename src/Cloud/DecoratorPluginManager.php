@@ -26,7 +26,7 @@ use function sprintf;
 class DecoratorPluginManager extends AbstractPluginManager
 {
     /** @var array<string, string> */
-    protected $aliases = [
+    protected array $aliases = [
         'htmlcloud' => Decorator\HtmlCloud::class,
         'htmlCloud' => Decorator\HtmlCloud::class,
         'Htmlcloud' => Decorator\HtmlCloud::class,
@@ -48,7 +48,7 @@ class DecoratorPluginManager extends AbstractPluginManager
     ];
 
     /** @var array<string, string> */
-    protected $factories = [
+    protected array $factories = [
         Decorator\HtmlCloud::class => InvokableFactory::class,
         Decorator\HtmlTag::class   => InvokableFactory::class,
         // Legacy (v2) due to alias resolution; canonical form of resolved
@@ -70,7 +70,7 @@ class DecoratorPluginManager extends AbstractPluginManager
      * @throws InvalidServiceException
      */
     #[Override]
-    public function validate($instance)
+    public function validate(mixed $instance) : void
     {
         if (! $instance instanceof $this->instanceOf) {
             throw new InvalidServiceException(sprintf(
